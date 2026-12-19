@@ -1,0 +1,2996 @@
+{
+  "info": {
+    "name": "VotaSena API - CRUD + Matriz de Pruebas Backend",
+    "description": "Colección CRUD y 36 casos MT-BE-01 a MT-BE-36 derivados de Matriz_Pruebas_Backend_VotaSena.xlsx. Configure server e IDs antes de ejecutar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "server",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "id",
+      "value": "05"
+    },
+    {
+      "key": "run_suffix",
+      "value": "001"
+    },
+    {
+      "key": "departamento_id",
+      "value": "05"
+    },
+    {
+      "key": "municipio_id",
+      "value": "05001"
+    },
+    {
+      "key": "bienestar_id",
+      "value": "B001"
+    },
+    {
+      "key": "nit_centro",
+      "value": "900123456-1"
+    },
+    {
+      "key": "sede_id",
+      "value": "S001"
+    },
+    {
+      "key": "sede_dependiente_id",
+      "value": "S001"
+    },
+    {
+      "key": "programa_id",
+      "value": "ADSO001"
+    },
+    {
+      "key": "jornada_id",
+      "value": "J001"
+    },
+    {
+      "key": "rol_id",
+      "value": "R001"
+    },
+    {
+      "key": "rol_duplicado_id",
+      "value": "R002"
+    },
+    {
+      "key": "ficha_id",
+      "value": "F001"
+    },
+    {
+      "key": "documento_id",
+      "value": "1000000001"
+    },
+    {
+      "key": "comite_id",
+      "value": "COM001"
+    },
+    {
+      "key": "eleccion_id",
+      "value": "ELEC001"
+    },
+    {
+      "key": "eleccion_invalida_id",
+      "value": "ELEC002"
+    },
+    {
+      "key": "lista_id",
+      "value": "LISTA001"
+    },
+    {
+      "key": "lista_invalida_id",
+      "value": "LISTA002"
+    },
+    {
+      "key": "acta_id",
+      "value": "ACTA001"
+    },
+    {
+      "key": "voto_id",
+      "value": "VOTO001"
+    }
+  ],
+  "item": [
+    {
+      "name": "ubicacion",
+      "item": [
+        {
+          "name": "departamentos",
+          "item": [
+            {
+              "name": "Listar departamentos",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{server}}/ubicacion/departamentos/",
+                  "host": [
+                    "{{server}}"
+                  ],
+                  "path": [
+                    "ubicacion",
+                    "departamentos",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Crear departamento",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_departamento\": \"05\",\n  \"nombre_departamento\": \"Antioquia\"\n}"
+                },
+                "url": {
+                  "raw": "{{server}}/ubicacion/departamentos/",
+                  "host": [
+                    "{{server}}"
+                  ],
+                  "path": [
+                    "ubicacion",
+                    "departamentos",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Consultar departamento",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{server}}/ubicacion/departamentos/{{id}}/",
+                  "host": [
+                    "{{server}}"
+                  ],
+                  "path": [
+                    "ubicacion",
+                    "departamentos",
+                    "{{id}}",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Editar departamento",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_departamento\": \"05\",\n  \"nombre_departamento\": \"Antioquia\"\n}"
+                },
+                "url": {
+                  "raw": "{{server}}/ubicacion/departamentos/{{id}}/",
+                  "host": [
+                    "{{server}}"
+                  ],
+                  "path": [
+                    "ubicacion",
+                    "departamentos",
+                    "{{id}}",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Eliminar departamento",
+              "request": {
+                "method": "DELETE",
+                "url": {
+                  "raw": "{{server}}/ubicacion/departamentos/{{id}}/",
+                  "host": [
+                    "{{server}}"
+                  ],
+                  "path": [
+                    "ubicacion",
+                    "departamentos",
+                    "{{id}}",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "municipios",
+          "item": [
+            {
+              "name": "Listar municipios",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{server}}/ubicacion/municipios/",
+                  "host": [
+                    "{{server}}"
+                  ],
+                  "path": [
+                    "ubicacion",
+                    "municipios",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Crear municipio",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_municipio\": \"05001\",\n  \"nombre_municipio\": \"Medellin\",\n  \"id_departamento\": \"05\"\n}"
+                },
+                "url": {
+                  "raw": "{{server}}/ubicacion/municipios/",
+                  "host": [
+                    "{{server}}"
+                  ],
+                  "path": [
+                    "ubicacion",
+                    "municipios",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Consultar municipio",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{server}}/ubicacion/municipios/{{id}}/",
+                  "host": [
+                    "{{server}}"
+                  ],
+                  "path": [
+                    "ubicacion",
+                    "municipios",
+                    "{{id}}",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Editar municipio",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_municipio\": \"05001\",\n  \"nombre_municipio\": \"Medellin\",\n  \"id_departamento\": \"05\"\n}"
+                },
+                "url": {
+                  "raw": "{{server}}/ubicacion/municipios/{{id}}/",
+                  "host": [
+                    "{{server}}"
+                  ],
+                  "path": [
+                    "ubicacion",
+                    "municipios",
+                    "{{id}}",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Eliminar municipio",
+              "request": {
+                "method": "DELETE",
+                "url": {
+                  "raw": "{{server}}/ubicacion/municipios/{{id}}/",
+                  "host": [
+                    "{{server}}"
+                  ],
+                  "path": [
+                    "ubicacion",
+                    "municipios",
+                    "{{id}}",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "institucional",
+      "item": [
+        {
+          "name": "bienestar",
+          "item": [
+            {
+              "name": "Listar bienestar",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/institucional/bienestar/"
+              }
+            },
+            {
+              "name": "Crear bienestar",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_bienestar\": \"B001\",\n  \"area_encargada\": \"Bienestar al Aprendiz\",\n  \"descripcion\": \"Acompanamiento integral\"\n}"
+                },
+                "url": "{{server}}/institucional/bienestar/"
+              }
+            },
+            {
+              "name": "Consultar bienestar",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/institucional/bienestar/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar bienestar",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_bienestar\": \"B001\",\n  \"area_encargada\": \"Bienestar al Aprendiz\",\n  \"descripcion\": \"Descripcion actualizada\"\n}"
+                },
+                "url": "{{server}}/institucional/bienestar/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar bienestar",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/institucional/bienestar/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "centros-formacion",
+          "item": [
+            {
+              "name": "Listar centros",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/institucional/centros-formacion/"
+              }
+            },
+            {
+              "name": "Crear centro",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nit\": \"900123456-1\",\n  \"nombre\": \"Centro de Servicios\",\n  \"correo\": \"centro@sena.edu.co\",\n  \"id_municipio\": \"05001\"\n}"
+                },
+                "url": "{{server}}/institucional/centros-formacion/"
+              }
+            },
+            {
+              "name": "Consultar centro",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/institucional/centros-formacion/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar centro",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nit\": \"900123456-1\",\n  \"nombre\": \"Centro de Servicios Actualizado\",\n  \"correo\": \"centro@sena.edu.co\",\n  \"id_municipio\": \"05001\"\n}"
+                },
+                "url": "{{server}}/institucional/centros-formacion/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar centro",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/institucional/centros-formacion/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "sedes",
+          "item": [
+            {
+              "name": "Listar sedes",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/institucional/sedes/"
+              }
+            },
+            {
+              "name": "Crear sede",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codigo_sede\": \"S001\",\n  \"nombre_sede\": \"Sede Principal\",\n  \"direccion_sede\": \"Calle 51 No. 57-70\",\n  \"telefono\": \"6045461500\",\n  \"nit\": \"900123456-1\",\n  \"id_bienestar\": \"B001\"\n}"
+                },
+                "url": "{{server}}/institucional/sedes/"
+              }
+            },
+            {
+              "name": "Consultar sede",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/institucional/sedes/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar sede",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codigo_sede\": \"S001\",\n  \"nombre_sede\": \"Sede Principal Actualizada\",\n  \"direccion_sede\": \"Calle 51 No. 57-70\",\n  \"telefono\": \"6045461500\",\n  \"nit\": \"900123456-1\",\n  \"id_bienestar\": \"B001\"\n}"
+                },
+                "url": "{{server}}/institucional/sedes/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar sede",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/institucional/sedes/{{id}}/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "academico",
+      "item": [
+        {
+          "name": "programas-formacion",
+          "item": [
+            {
+              "name": "Listar programas",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/academico/programas-formacion/"
+              }
+            },
+            {
+              "name": "Crear programa",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codigo_programa\": \"ADSO001\",\n  \"nombre_programa\": \"Analisis y Desarrollo de Software\",\n  \"nivel_formacion\": \"Tecnologo\"\n}"
+                },
+                "url": "{{server}}/academico/programas-formacion/"
+              }
+            },
+            {
+              "name": "Consultar programa",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/academico/programas-formacion/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar programa",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codigo_programa\": \"ADSO001\",\n  \"nombre_programa\": \"Analisis y Desarrollo de Software Actualizado\",\n  \"nivel_formacion\": \"Tecnologo\"\n}"
+                },
+                "url": "{{server}}/academico/programas-formacion/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar programa",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/academico/programas-formacion/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "programas-sede",
+          "item": [
+            {
+              "name": "Listar programas por sede",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/academico/programas-sede/"
+              }
+            },
+            {
+              "name": "Crear programa por sede",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codigo_programa\": \"ADSO001\",\n  \"codigo_sede\": \"S001\"\n}"
+                },
+                "url": "{{server}}/academico/programas-sede/"
+              }
+            },
+            {
+              "name": "Consultar programa por sede",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/academico/programas-sede/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar programa por sede",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codigo_programa\": \"ADSO001\",\n  \"codigo_sede\": \"S001\"\n}"
+                },
+                "url": "{{server}}/academico/programas-sede/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar programa por sede",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/academico/programas-sede/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "jornadas",
+          "item": [
+            {
+              "name": "Listar jornadas",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/academico/jornadas/"
+              }
+            },
+            {
+              "name": "Crear jornada",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_jornada\": \"J001\",\n  \"nombre_jornada\": \"Diurna\"\n}"
+                },
+                "url": "{{server}}/academico/jornadas/"
+              }
+            },
+            {
+              "name": "Consultar jornada",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/academico/jornadas/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar jornada",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_jornada\": \"J001\",\n  \"nombre_jornada\": \"Nocturna\"\n}"
+                },
+                "url": "{{server}}/academico/jornadas/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar jornada",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/academico/jornadas/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "roles",
+          "item": [
+            {
+              "name": "Listar roles",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/academico/roles/"
+              }
+            },
+            {
+              "name": "Crear rol",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_rol\": \"R001\",\n  \"nombre_rol\": \"Aprendiz\"\n}"
+                },
+                "url": "{{server}}/academico/roles/"
+              }
+            },
+            {
+              "name": "Consultar rol",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/academico/roles/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar rol",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_rol\": \"R001\",\n  \"nombre_rol\": \"Aprendiz activo\"\n}"
+                },
+                "url": "{{server}}/academico/roles/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar rol",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/academico/roles/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "fichas",
+          "item": [
+            {
+              "name": "Listar fichas",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/academico/fichas/"
+              }
+            },
+            {
+              "name": "Crear ficha",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numero_ficha\": \"2876543\",\n  \"fecha_inicio\": \"2026-01-15\",\n  \"fecha_fin\": \"2027-01-15\",\n  \"id_jornada\": \"J001\",\n  \"codigo_programa\": \"ADSO001\",\n  \"id_rol\": \"R001\"\n}"
+                },
+                "url": "{{server}}/academico/fichas/"
+              }
+            },
+            {
+              "name": "Consultar ficha",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/academico/fichas/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar ficha",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numero_ficha\": \"2876543\",\n  \"fecha_inicio\": \"2026-01-15\",\n  \"fecha_fin\": \"2027-01-30\",\n  \"id_jornada\": \"J001\",\n  \"codigo_programa\": \"ADSO001\",\n  \"id_rol\": \"R001\"\n}"
+                },
+                "url": "{{server}}/academico/fichas/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar ficha",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/academico/fichas/{{id}}/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "usuarios",
+      "item": [
+        {
+          "name": "personas",
+          "item": [
+            {
+              "name": "Listar personas",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/usuarios/personas/"
+              }
+            },
+            {
+              "name": "Crear persona",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"num_documento\": \"1000000001\",\n  \"tipo_documento\": \"CC\",\n  \"nombre_p\": \"Juan\",\n  \"nombre_s\": \"Carlos\",\n  \"apellido_p\": \"Perez\",\n  \"apellido_s\": \"Gomez\",\n  \"correo_institucional\": \"juan.perez@sena.edu.co\",\n  \"correo_personal\": \"juan.perez@gmail.com\",\n  \"ciudad_residencia\": \"Medellin\",\n  \"telefono\": \"3001234567\",\n  \"fecha_nacimiento\": \"2000-05-10\",\n  \"direccion\": \"Calle 51 No. 57-70\",\n  \"foto\": null,\n  \"codigo_sede\": \"S001\",\n  \"id_rol\": \"R001\",\n  \"id_bienestar\": \"B001\",\n  \"id_comite\": \"C001\",\n  \"uuid_lista\": null\n}"
+                },
+                "url": "{{server}}/usuarios/personas/"
+              }
+            },
+            {
+              "name": "Consultar persona",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/usuarios/personas/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar persona",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"num_documento\": \"1000000001\",\n  \"tipo_documento\": \"CC\",\n  \"nombre_p\": \"Juan Carlos\",\n  \"apellido_p\": \"Perez\",\n  \"correo_institucional\": \"juan.perez@sena.edu.co\",\n  \"correo_personal\": \"juan.perez@gmail.com\",\n  \"ciudad_residencia\": \"Medellin\",\n  \"telefono\": \"3001234567\",\n  \"fecha_nacimiento\": \"2000-05-10\",\n  \"direccion\": \"Calle 51 No. 57-70\",\n  \"foto\": null,\n  \"codigo_sede\": \"S001\",\n  \"id_rol\": \"R001\",\n  \"id_bienestar\": \"B001\",\n  \"id_comite\": \"C001\",\n  \"uuid_lista\": null\n}"
+                },
+                "url": "{{server}}/usuarios/personas/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar persona",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/usuarios/personas/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "aprendices",
+          "item": [
+            {
+              "name": "Listar aprendices",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/usuarios/aprendices/"
+              }
+            },
+            {
+              "name": "Crear aprendiz",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"num_documento\": \"1000000001\",\n  \"estado\": true,\n  \"numero_ficha\": \"2876543\",\n  \"codigo_programa\": \"ADSO001\",\n  \"id_voto\": null\n}"
+                },
+                "url": "{{server}}/usuarios/aprendices/"
+              }
+            },
+            {
+              "name": "Consultar aprendiz",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/usuarios/aprendices/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar aprendiz",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"num_documento\": \"1000000001\",\n  \"estado\": false,\n  \"numero_ficha\": \"2876543\",\n  \"codigo_programa\": \"ADSO001\",\n  \"id_voto\": null\n}"
+                },
+                "url": "{{server}}/usuarios/aprendices/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar aprendiz",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/usuarios/aprendices/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "candidatos",
+          "item": [
+            {
+              "name": "Listar candidatos",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/usuarios/candidatos/"
+              }
+            },
+            {
+              "name": "Crear candidato",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"num_documento\": \"1000000001\",\n  \"tipo_postulacion\": \"Representante\",\n  \"propuestas\": \"Fortalecer la participacion de los aprendices.\"\n}"
+                },
+                "url": "{{server}}/usuarios/candidatos/"
+              }
+            },
+            {
+              "name": "Consultar candidato",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/usuarios/candidatos/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar candidato",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"num_documento\": \"1000000001\",\n  \"tipo_postulacion\": \"Representante principal\",\n  \"propuestas\": \"Propuesta actualizada.\"\n}"
+                },
+                "url": "{{server}}/usuarios/candidatos/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar candidato",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/usuarios/candidatos/{{id}}/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "elecciones",
+      "item": [
+        {
+          "name": "elecciones",
+          "item": [
+            {
+              "name": "Listar elecciones",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/elecciones/elecciones/"
+              }
+            },
+            {
+              "name": "Crear eleccion",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_eleccion\": \"ELEC001\",\n  \"tipo_eleccion\": \"Representante de aprendices\",\n  \"fecha_inicio_eleccion\": \"2026-03-01\",\n  \"fecha_fin_eleccion\": \"2026-03-15\",\n  \"estado\": true,\n  \"descripcion\": \"Eleccion del representante de aprendices\",\n  \"id_bienestar\": \"B001\",\n  \"id_rol\": \"R001\"\n}"
+                },
+                "url": "{{server}}/elecciones/elecciones/"
+              }
+            },
+            {
+              "name": "Consultar eleccion",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/elecciones/elecciones/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar eleccion",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_eleccion\": \"ELEC001\",\n  \"tipo_eleccion\": \"Representante de aprendices\",\n  \"fecha_inicio_eleccion\": \"2026-03-01\",\n  \"fecha_fin_eleccion\": \"2026-03-20\",\n  \"estado\": false,\n  \"descripcion\": \"Eleccion cerrada\",\n  \"id_bienestar\": \"B001\",\n  \"id_rol\": \"R001\"\n}"
+                },
+                "url": "{{server}}/elecciones/elecciones/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar eleccion",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/elecciones/elecciones/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "listas",
+          "item": [
+            {
+              "name": "Listar listas",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/elecciones/listas/"
+              }
+            },
+            {
+              "name": "Crear lista",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uuid\": \"LISTA001\",\n  \"tipo_lista\": \"Principal\",\n  \"id_clave\": \"CLAVE001\",\n  \"valor\": \"Lista Innovacion SENA\",\n  \"descripcion\": \"Propuesta de representacion estudiantil\"\n}"
+                },
+                "url": "{{server}}/elecciones/listas/"
+              }
+            },
+            {
+              "name": "Consultar lista",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/elecciones/listas/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar lista",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uuid\": \"LISTA001\",\n  \"tipo_lista\": \"Alternativa\",\n  \"id_clave\": \"CLAVE001\",\n  \"valor\": \"Lista Innovacion SENA\",\n  \"descripcion\": \"Descripcion actualizada\"\n}"
+                },
+                "url": "{{server}}/elecciones/listas/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar lista",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/elecciones/listas/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "actas",
+          "item": [
+            {
+              "name": "Listar actas",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/elecciones/actas/"
+              }
+            },
+            {
+              "name": "Crear acta",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_acta\": \"ACTA001\",\n  \"descripcion_acta\": \"Acta de apertura de la eleccion\",\n  \"id_eleccion\": \"ELEC001\"\n}"
+                },
+                "url": "{{server}}/elecciones/actas/"
+              }
+            },
+            {
+              "name": "Consultar acta",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/elecciones/actas/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar acta",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_acta\": \"ACTA001\",\n  \"descripcion_acta\": \"Acta actualizada\",\n  \"id_eleccion\": \"ELEC001\"\n}"
+                },
+                "url": "{{server}}/elecciones/actas/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar acta",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/elecciones/actas/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "comites",
+          "item": [
+            {
+              "name": "Listar comites",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/elecciones/comites/"
+              }
+            },
+            {
+              "name": "Crear comite",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_comite\": \"C001\",\n  \"estado_comite\": true,\n  \"numero_miembros\": 5,\n  \"id_acta\": \"ACTA001\"\n}"
+                },
+                "url": "{{server}}/elecciones/comites/"
+              }
+            },
+            {
+              "name": "Consultar comite",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/elecciones/comites/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar comite",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_comite\": \"C001\",\n  \"estado_comite\": false,\n  \"numero_miembros\": 5,\n  \"id_acta\": \"ACTA001\"\n}"
+                },
+                "url": "{{server}}/elecciones/comites/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar comite",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/elecciones/comites/{{id}}/"
+              }
+            }
+          ]
+        },
+        {
+          "name": "votos",
+          "item": [
+            {
+              "name": "Listar votos",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/elecciones/votos/"
+              }
+            },
+            {
+              "name": "Crear voto",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_voto\": \"VOTO001\",\n  \"fecha_voto\": \"2026-03-05\",\n  \"id_eleccion\": \"ELEC001\"\n}"
+                },
+                "url": "{{server}}/elecciones/votos/"
+              }
+            },
+            {
+              "name": "Consultar voto",
+              "request": {
+                "method": "GET",
+                "url": "{{server}}/elecciones/votos/{{id}}/"
+              }
+            },
+            {
+              "name": "Editar voto",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_voto\": \"VOTO001\",\n  \"fecha_voto\": \"2026-03-06\",\n  \"id_eleccion\": \"ELEC001\"\n}"
+                },
+                "url": "{{server}}/elecciones/votos/{{id}}/"
+              }
+            },
+            {
+              "name": "Eliminar voto",
+              "request": {
+                "method": "DELETE",
+                "url": "{{server}}/elecciones/votos/{{id}}/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Matriz de Pruebas Backend (36 casos)",
+      "description": "Casos MT-BE-01 a MT-BE-36 derivados del Excel. Ejecuta cada caso, revisa Test Results y captura la respuesta como evidencia.",
+      "item": [
+        {
+          "name": "MT-BE-01 - Creación y consulta de departamento",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-01 | Creación y consulta de departamento\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.\nNota: Ejecuta luego GET /ubicacion/departamentos/.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/ubicacion/departamentos/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "ubicacion",
+                "departamentos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_departamento\": \"{{departamento_id}}\",\n  \"nombre_departamento\": \"Departamento {{run_suffix}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-01 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-01 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-01', JSON.stringify({caso:'MT-BE-01',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['departamento_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('departamento_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-02 - Consulta de departamento inexistente",
+          "request": {
+            "method": "GET",
+            "description": "MT-BE-02 | Consulta de departamento inexistente\n\nResultado esperado: HTTP 404.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/ubicacion/departamentos/99999/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "ubicacion",
+                "departamentos",
+                "99999"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [404];",
+                  "pm.test('MT-BE-02 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-02 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-02', JSON.stringify({caso:'MT-BE-02',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-03 - Registro de municipio asociado a un departamento",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-03 | Registro de municipio asociado a un departamento\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/ubicacion/municipios/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "ubicacion",
+                "municipios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_municipio\": \"{{municipio_id}}\",\n  \"nombre_municipio\": \"Municipio {{run_suffix}}\",\n  \"id_departamento\": \"{{departamento_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-03 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-03 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-03', JSON.stringify({caso:'MT-BE-03',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['municipio_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('municipio_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-04 - Creación de municipio con llave foránea inválida",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-04 | Creación de municipio con llave foránea inválida\n\nResultado esperado: HTTP 400, 404.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/ubicacion/municipios/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "ubicacion",
+                "municipios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_municipio\": \"99999\",\n  \"nombre_municipio\": \"\",\n  \"id_departamento\": \"99\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 404];",
+                  "pm.test('MT-BE-04 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-04 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-04', JSON.stringify({caso:'MT-BE-04',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-05 - Registro y actualización de área/gestor de bienestar",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-05 | Registro y actualización de área/gestor de bienestar\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.\nNota: Ejecuta luego PUT /institucional/bienestar/{{bienestar_id}}/.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/institucional/bienestar/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "institucional",
+                "bienestar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_bienestar\": \"{{bienestar_id}}\",\n  \"area_encargada\": \"Bienestar {{run_suffix}}\",\n  \"descripcion\": \"Acompañamiento integral\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-05 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-05 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-05', JSON.stringify({caso:'MT-BE-05',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['bienestar_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('bienestar_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-06 - Actualización con campos obligatorios vacíos",
+          "request": {
+            "method": "PUT",
+            "description": "MT-BE-06 | Actualización con campos obligatorios vacíos\n\nResultado esperado: HTTP 400.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/institucional/bienestar/{{bienestar_id}}/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "institucional",
+                "bienestar",
+                "{{bienestar_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400];",
+                  "pm.test('MT-BE-06 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-06 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-06', JSON.stringify({caso:'MT-BE-06',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-07 - Creación de centro de formación válido",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-07 | Creación de centro de formación válido\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/institucional/centros-formacion/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "institucional",
+                "centros-formacion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nit\": \"{{nit_centro}}\",\n  \"nombre\": \"Centro {{run_suffix}}\",\n  \"correo\": \"centro{{run_suffix}}@sena.edu.co\",\n  \"id_municipio\": \"{{municipio_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-07 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-07 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-07', JSON.stringify({caso:'MT-BE-07',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['nit_centro'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('nit_centro',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-08 - Registro de centro con código duplicado",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-08 | Registro de centro con código duplicado\n\nResultado esperado: HTTP 400, 409.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/institucional/centros-formacion/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "institucional",
+                "centros-formacion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nit\": \"{{nit_centro}}\",\n  \"nombre\": \"Centro duplicado\",\n  \"correo\": \"duplicado{{run_suffix}}@sena.edu.co\",\n  \"id_municipio\": \"{{municipio_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 409];",
+                  "pm.test('MT-BE-08 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-08 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-08', JSON.stringify({caso:'MT-BE-08',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-09 - Listado y eliminación de sede sin dependencias",
+          "request": {
+            "method": "DELETE",
+            "description": "MT-BE-09 | Listado y eliminación de sede sin dependencias\n\nResultado esperado: HTTP 200, 204.\nEvidencia: conserva URL, body, status y Test Results de Postman.\nNota: Ejecuta antes GET /institucional/sedes/ y confirma que sede_id no tenga dependencias.",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/institucional/sedes/{{sede_id}}/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "institucional",
+                "sedes",
+                "{{sede_id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [200, 204];",
+                  "pm.test('MT-BE-09 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-09 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-09', JSON.stringify({caso:'MT-BE-09',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-10 - Eliminación de sede con registros dependientes",
+          "request": {
+            "method": "DELETE",
+            "description": "MT-BE-10 | Eliminación de sede con registros dependientes\n\nResultado esperado: HTTP 400, 409.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/institucional/sedes/{{sede_dependiente_id}}/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "institucional",
+                "sedes",
+                "{{sede_dependiente_id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 409];",
+                  "pm.test('MT-BE-10 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-10 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-10', JSON.stringify({caso:'MT-BE-10',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-11 - Creación de programa de formación",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-11 | Creación de programa de formación\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/academico/programas-formacion/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "academico",
+                "programas-formacion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo_programa\": \"{{programa_id}}\",\n  \"nombre_programa\": \"Programa {{run_suffix}}\",\n  \"nivel_formacion\": \"Tecnologo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-11 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-11 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-11', JSON.stringify({caso:'MT-BE-11',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['programa_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('programa_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-12 - Envío de tipos de datos incorrectos",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-12 | Envío de tipos de datos incorrectos\n\nResultado esperado: HTTP 400.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/academico/programas-formacion/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "academico",
+                "programas-formacion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo_programa\": 12345,\n  \"nombre_programa\": true,\n  \"nivel_formacion\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400];",
+                  "pm.test('MT-BE-12 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-12 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-12', JSON.stringify({caso:'MT-BE-12',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-13 - Asociación de programa a una sede",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-13 | Asociación de programa a una sede\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/academico/programas-sede/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "academico",
+                "programas-sede"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo_programa\": \"{{programa_id}}\",\n  \"codigo_sede\": \"{{sede_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-13 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-13 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-13', JSON.stringify({caso:'MT-BE-13',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-14 - Asociación duplicada programa-sede",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-14 | Asociación duplicada programa-sede\n\nResultado esperado: HTTP 400, 409.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/academico/programas-sede/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "academico",
+                "programas-sede"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo_programa\": \"{{programa_id}}\",\n  \"codigo_sede\": \"{{sede_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 409];",
+                  "pm.test('MT-BE-14 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-14 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-14', JSON.stringify({caso:'MT-BE-14',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-15 - Consulta y creación de jornadas",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-15 | Consulta y creación de jornadas\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.\nNota: Ejecuta luego GET /academico/jornadas/.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/academico/jornadas/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "academico",
+                "jornadas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_jornada\": \"{{jornada_id}}\",\n  \"nombre_jornada\": \"Jornada {{run_suffix}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-15 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-15 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-15', JSON.stringify({caso:'MT-BE-15',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['jornada_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('jornada_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-16 - Eliminación de jornada inexistente",
+          "request": {
+            "method": "DELETE",
+            "description": "MT-BE-16 | Eliminación de jornada inexistente\n\nResultado esperado: HTTP 404.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/academico/jornadas/99999/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "academico",
+                "jornadas",
+                "99999"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [404];",
+                  "pm.test('MT-BE-16 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-16 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-16', JSON.stringify({caso:'MT-BE-16',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-17 - Gestión CRUD de roles del sistema",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-17 | Gestión CRUD de roles del sistema\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.\nNota: Ejecuta luego GET /academico/roles/{{rol_id}}/.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/academico/roles/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "academico",
+                "roles"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_rol\": \"{{rol_id}}\",\n  \"nombre_rol\": \"Rol {{run_suffix}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-17 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-17 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-17', JSON.stringify({caso:'MT-BE-17',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['rol_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('rol_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-18 - Creación de rol con nombre vacío o duplicado",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-18 | Creación de rol con nombre vacío o duplicado\n\nResultado esperado: HTTP 400, 409.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/academico/roles/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "academico",
+                "roles"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_rol\": \"{{rol_duplicado_id}}\",\n  \"nombre_rol\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 409];",
+                  "pm.test('MT-BE-18 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-18 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-18', JSON.stringify({caso:'MT-BE-18',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-19 - Registro de ficha vinculada a programa y jornada",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-19 | Registro de ficha vinculada a programa y jornada\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/academico/fichas/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "academico",
+                "fichas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero_ficha\": \"{{ficha_id}}\",\n  \"fecha_inicio\": \"2026-01-15\",\n  \"fecha_fin\": \"2026-12-15\",\n  \"id_jornada\": \"{{jornada_id}}\",\n  \"codigo_programa\": \"{{programa_id}}\",\n  \"id_rol\": \"{{rol_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-19 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-19 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-19', JSON.stringify({caso:'MT-BE-19',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['ficha_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('ficha_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-20 - Registro de ficha con número duplicado o formato inválido",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-20 | Registro de ficha con número duplicado o formato inválido\n\nResultado esperado: HTTP 400, 409.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/academico/fichas/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "academico",
+                "fichas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero_ficha\": \"{{ficha_id}}\",\n  \"fecha_inicio\": \"no-es-fecha\",\n  \"fecha_fin\": \"2026-01-01\",\n  \"id_jornada\": \"{{jornada_id}}\",\n  \"codigo_programa\": \"{{programa_id}}\",\n  \"id_rol\": \"{{rol_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 409];",
+                  "pm.test('MT-BE-20 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-20 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-20', JSON.stringify({caso:'MT-BE-20',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-21 - Creación de persona con documento válido",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-21 | Creación de persona con documento válido\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/usuarios/personas/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "usuarios",
+                "personas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num_documento\": \"{{documento_id}}\",\n  \"tipo_documento\": \"CC\",\n  \"nombre_p\": \"Persona\",\n  \"nombre_s\": \"De Prueba\",\n  \"apellido_p\": \"VotaSena\",\n  \"apellido_s\": \"QA\",\n  \"correo_institucional\": \"persona{{run_suffix}}@sena.edu.co\",\n  \"correo_personal\": \"persona{{run_suffix}}@correo.com\",\n  \"ciudad_residencia\": \"Medellin\",\n  \"telefono\": \"3000000000\",\n  \"fecha_nacimiento\": \"1995-05-10\",\n  \"direccion\": \"Calle 1 # 1-1\",\n  \"foto\": \"\",\n  \"codigo_sede\": \"{{sede_id}}\",\n  \"id_rol\": \"{{rol_id}}\",\n  \"id_bienestar\": \"{{bienestar_id}}\",\n  \"id_comite\": \"{{comite_id}}\",\n  \"uuid_lista\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-21 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-21 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-21', JSON.stringify({caso:'MT-BE-21',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['documento_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('documento_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-22 - Registro de persona con documento o correo duplicado",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-22 | Registro de persona con documento o correo duplicado\n\nResultado esperado: HTTP 400, 409.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/usuarios/personas/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "usuarios",
+                "personas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num_documento\": \"{{documento_id}}\",\n  \"tipo_documento\": \"CC\",\n  \"nombre_p\": \"Duplicado\",\n  \"apellido_p\": \"Duplicado\",\n  \"correo_institucional\": \"persona{{run_suffix}}@sena.edu.co\",\n  \"correo_personal\": \"persona{{run_suffix}}@correo.com\",\n  \"ciudad_residencia\": \"Medellin\",\n  \"telefono\": \"3000000000\",\n  \"fecha_nacimiento\": \"1995-05-10\",\n  \"direccion\": \"Calle 1 # 1-1\",\n  \"codigo_sede\": \"{{sede_id}}\",\n  \"id_rol\": \"{{rol_id}}\",\n  \"id_bienestar\": \"{{bienestar_id}}\",\n  \"id_comite\": \"{{comite_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 409];",
+                  "pm.test('MT-BE-22 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-22 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-22', JSON.stringify({caso:'MT-BE-22',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-23 - Registro de aprendiz asociado a persona y ficha",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-23 | Registro de aprendiz asociado a persona y ficha\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/usuarios/aprendices/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "usuarios",
+                "aprendices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num_documento\": \"{{documento_id}}\",\n  \"estado\": true,\n  \"numero_ficha\": \"{{ficha_id}}\",\n  \"codigo_programa\": \"{{programa_id}}\",\n  \"id_voto\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-23 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-23 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-23', JSON.stringify({caso:'MT-BE-23',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-24 - Consulta o creación de aprendiz con ficha inexistente",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-24 | Consulta o creación de aprendiz con ficha inexistente\n\nResultado esperado: HTTP 400, 404.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/usuarios/aprendices/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "usuarios",
+                "aprendices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num_documento\": \"{{documento_id}}\",\n  \"estado\": true,\n  \"numero_ficha\": \"9999999999\",\n  \"codigo_programa\": \"{{programa_id}}\",\n  \"id_voto\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 404];",
+                  "pm.test('MT-BE-24 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-24 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-24', JSON.stringify({caso:'MT-BE-24',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-25 - Postulación/creación de candidato válido",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-25 | Postulación/creación de candidato válido\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/usuarios/candidatos/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "usuarios",
+                "candidatos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num_documento\": \"{{documento_id}}\",\n  \"tipo_postulacion\": \"Principal\",\n  \"propuestas\": \"Propuesta de prueba para la elección.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-25 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-25 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-25', JSON.stringify({caso:'MT-BE-25',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-26 - Registro de candidato inexistente o duplicado en la misma elección",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-26 | Registro de candidato inexistente o duplicado en la misma elección\n\nResultado esperado: HTTP 400, 404, 409.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/usuarios/candidatos/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "usuarios",
+                "candidatos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num_documento\": \"9999999999\",\n  \"tipo_postulacion\": \"Principal\",\n  \"propuestas\": \"Duplicado o inexistente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 404, 409];",
+                  "pm.test('MT-BE-26 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-26 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-26', JSON.stringify({caso:'MT-BE-26',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-27 - Creación de proceso electoral con fechas válidas",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-27 | Creación de proceso electoral con fechas válidas\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/elecciones/elecciones/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "elecciones",
+                "elecciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_eleccion\": \"{{eleccion_id}}\",\n  \"tipo_eleccion\": \"Representantes\",\n  \"fecha_inicio_eleccion\": \"2026-06-01\",\n  \"fecha_fin_eleccion\": \"2026-06-30\",\n  \"estado\": true,\n  \"descripcion\": \"Elección de prueba\",\n  \"id_bienestar\": \"{{bienestar_id}}\",\n  \"id_rol\": \"{{rol_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-27 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-27 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-27', JSON.stringify({caso:'MT-BE-27',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['eleccion_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('eleccion_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-28 - Creación de elección con rango de fechas incoherente",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-28 | Creación de elección con rango de fechas incoherente\n\nResultado esperado: HTTP 400.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/elecciones/elecciones/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "elecciones",
+                "elecciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_eleccion\": \"{{eleccion_invalida_id}}\",\n  \"tipo_eleccion\": \"Representantes\",\n  \"fecha_inicio_eleccion\": \"2026-06-30\",\n  \"fecha_fin_eleccion\": \"2026-06-01\",\n  \"estado\": true,\n  \"descripcion\": \"Rango inválido\",\n  \"id_bienestar\": \"{{bienestar_id}}\",\n  \"id_rol\": \"{{rol_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400];",
+                  "pm.test('MT-BE-28 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-28 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-28', JSON.stringify({caso:'MT-BE-28',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-29 - Creación y consulta de listas/planchas electorales",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-29 | Creación y consulta de listas/planchas electorales\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.\nNota: El modelo actual de Lista no relaciona listas con elecciones; ejecuta luego GET /elecciones/listas/.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/elecciones/listas/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "elecciones",
+                "listas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"uuid\": \"{{lista_id}}\",\n  \"tipo_lista\": \"Principal\",\n  \"id_clave\": \"CLAVE-{{run_suffix}}\",\n  \"valor\": \"Lista de prueba\",\n  \"descripcion\": \"Lista para pruebas\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-29 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-29 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-29', JSON.stringify({caso:'MT-BE-29',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['lista_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('lista_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-30 - Creación de lista asociada a elección inexistente",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-30 | Creación de lista asociada a elección inexistente\n\nResultado esperado: HTTP 400, 404.\nEvidencia: conserva URL, body, status y Test Results de Postman.\nNota: El modelo actual de Lista no tiene campo id_eleccion; puede devolver 400 por campo no válido.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/elecciones/listas/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "elecciones",
+                "listas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"uuid\": \"{{lista_invalida_id}}\",\n  \"tipo_lista\": \"Principal\",\n  \"id_clave\": \"CLAVE-INVALIDA-{{run_suffix}}\",\n  \"valor\": \"Lista inválida\",\n  \"descripcion\": \"id_eleccion: 99999\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 404];",
+                  "pm.test('MT-BE-30 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-30 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-30', JSON.stringify({caso:'MT-BE-30',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-31 - Generación/registro de acta de elección",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-31 | Generación/registro de acta de elección\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/elecciones/actas/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "elecciones",
+                "actas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_acta\": \"{{acta_id}}\",\n  \"descripcion_acta\": \"Acta de prueba\",\n  \"id_eleccion\": \"{{eleccion_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-31 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-31 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-31', JSON.stringify({caso:'MT-BE-31',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['acta_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('acta_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-32 - Actualización o consulta de acta inexistente",
+          "request": {
+            "method": "PUT",
+            "description": "MT-BE-32 | Actualización o consulta de acta inexistente\n\nResultado esperado: HTTP 404.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/elecciones/actas/99999/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "elecciones",
+                "actas",
+                "99999"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_acta\": \"99999\",\n  \"descripcion_acta\": \"No debe actualizarse\",\n  \"id_eleccion\": \"{{eleccion_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [404];",
+                  "pm.test('MT-BE-32 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-32 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-32', JSON.stringify({caso:'MT-BE-32',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-33 - Registro de comité electoral y miembros",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-33 | Registro de comité electoral y miembros\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.\nNota: Ejecuta luego GET /elecciones/comites/{{comite_id}}/.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/elecciones/comites/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "elecciones",
+                "comites"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_comite\": \"{{comite_id}}\",\n  \"estado_comite\": true,\n  \"numero_miembros\": 3,\n  \"id_acta\": \"{{acta_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-33 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-33 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-33', JSON.stringify({caso:'MT-BE-33',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['comite_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('comite_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-34 - Registro de comité con payload malformado o incompleto",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-34 | Registro de comité con payload malformado o incompleto\n\nResultado esperado: HTTP 400.\nEvidencia: conserva URL, body, status y Test Results de Postman.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/elecciones/comites/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "elecciones",
+                "comites"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_comite\": \"\",\n  \"estado_comite\": \"no_boolean\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400];",
+                  "pm.test('MT-BE-34 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-34 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-34', JSON.stringify({caso:'MT-BE-34',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-35 - Registro de voto válido de un aprendiz",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-35 | Registro de voto válido de un aprendiz\n\nResultado esperado: HTTP 201.\nEvidencia: conserva URL, body, status y Test Results de Postman.\nNota: El modelo Voto actual no contiene id_aprendiz ni id_candidato; se prueban los campos implementados.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/elecciones/votos/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "elecciones",
+                "votos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_voto\": \"{{voto_id}}\",\n  \"fecha_voto\": \"2026-06-15\",\n  \"id_eleccion\": \"{{eleccion_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [201];",
+                  "pm.test('MT-BE-35 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-35 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-35', JSON.stringify({caso:'MT-BE-35',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  try { const d=pm.response.json(); const v=d['voto_id'] ?? d.id ?? d.pk; if(v!==undefined) pm.collectionVariables.set('voto_id',String(v)); } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MT-BE-36 - Intento de doble voto o voto fuera de fecha",
+          "request": {
+            "method": "POST",
+            "description": "MT-BE-36 | Intento de doble voto o voto fuera de fecha\n\nResultado esperado: HTTP 400, 403, 409.\nEvidencia: conserva URL, body, status y Test Results de Postman.\nNota: Ejecuta después de MT-BE-35 con el mismo id_voto; el modelo actual no implementa id_aprendiz ni validación de fechas.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{server}}/elecciones/votos/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "elecciones",
+                "votos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_voto\": \"{{voto_id}}\",\n  \"fecha_voto\": \"2026-06-15\",\n  \"id_eleccion\": \"{{eleccion_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = [400, 403, 409];",
+                  "pm.test('MT-BE-36 - código HTTP esperado', () => pm.expect(expected, 'Recibido: ' + pm.response.code).to.include(pm.response.code));",
+                  "pm.test('MT-BE-36 - sin error 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.collectionVariables.set('evidencia_MT-BE-36', JSON.stringify({caso:'MT-BE-36',status:pm.response.code,fecha:new Date().toISOString(),respuesta:pm.response.text()}));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
