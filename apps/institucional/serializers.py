@@ -8,13 +8,6 @@ class CentroFormacionSerializer(serializers.ModelSerializer):
         model = CentroFormacion
         fields = '__all__'
 
-
-class BienestarAprendizSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = BienestarAprendiz
-        fields = '__all__'
-
-
 class SedeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Sede

@@ -1,6 +1,6 @@
 from django.db import models
 
-class TipoEleccion(models.model):
+class TipoEleccion(models.Model):
     id_tipo_eleccion = models.BigAutoField(primary_key=True)
     representante = models.CharField(max_length=50)
     vocero = models.CharField(max_length=50) 
@@ -30,9 +30,8 @@ class Acta(models.Model):
         return f'El id del acta es {self.id_acta} la descripcion es {self.descripcion_acta}'
 
 class Candidatura(models.Model):
-    id_candudatura = models.BigAutoField(primary_key=True)
+    id_candidatura = models.BigAutoField(primary_key=True)
     propuesta_candidato = models.TextField()
-    nivel_jerarquico = models.SmallAutoField()
     num_documento = models.ForeignKey('usuarios.Aprendiz', on_delete=models.CASCADE, db_column='num_documento')
     num_persona_registra = models.ForeignKey('usuarios.Persona', on_delete=models.CASCADE, db_column='num_documento')
     id_eleccion = models.ForeignKey(Eleccion, on_delete=models.CASCADE, db_column='id_eleccion')
