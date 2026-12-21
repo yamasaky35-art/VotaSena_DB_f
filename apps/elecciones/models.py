@@ -1,4 +1,5 @@
 from django.db import models
+import uuid
 
 class Eleccion(models.Model):
     id_eleccion = models.CharField(max_length=10, primary_key=True)
@@ -41,21 +42,3 @@ class Voto(models.Model):
     def __str__(self):
         return f'Su identificador del voto es {self.id_voto} y la fecha del dia {self.fecha_voto}'
 
-
-class TipoListaChoices(models.TextChoices):
-    PRINCIPAL = 'Principal', 'Principal'
-    ALTERNATIVA = 'Alternativa', 'Alternativa'
-
-
-class Lista(models.Model):
-    uuid = models.CharField(max_length=50, primary_key=True)
-    tipo_lista = models.CharField(max_length=50, choices=TipoListaChoices.choices, default=TipoListaChoices.PRINCIPAL)
-    id_clave = models.CharField(max_length=50, unique=True)
-    valor = models.CharField(max_length=100)
-    descripcion = models.TextField()
-
-    class Meta:
-        db_table = 'lista'
-
-    def __str__(self):
-        return f'{self.valor} ({self.tipo_lista})'
