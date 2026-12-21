@@ -1,12 +1,12 @@
-from django.shortcuts import render
 from rest_framework import viewsets
 
-from .models import Acta, ComiteElectora, Eleccion, Lista, Voto
+from .models import Acta, Candidatura, Eleccion, FichaEleccion, TipoEleccion, Voto
 from .serializers import (
     ActaSerializer,
-    ComiteElectoraSerializer,
+    CandidaturaSerializer,
     EleccionSerializer,
-    ListaSerializer,
+    FichaEleccionSerializer,
+    TipoEleccionSerializer,
     VotoSerializer,
 )
 
@@ -21,16 +21,21 @@ class ActaViewSet(viewsets.ModelViewSet):
     serializer_class = ActaSerializer
 
 
-class ComiteElectoraViewSet(viewsets.ModelViewSet):
-    queryset = ComiteElectora.objects.all()
-    serializer_class = ComiteElectoraSerializer
-
-
 class VotoViewSet(viewsets.ModelViewSet):
     queryset = Voto.objects.all()
     serializer_class = VotoSerializer
 
 
-class ListaViewSet(viewsets.ModelViewSet):
-    queryset = Lista.objects.all()
-    serializer_class = ListaSerializer
+class TipoEleccionViewSet(viewsets.ModelViewSet):
+    queryset = TipoEleccion.objects.all()
+    serializer_class = TipoEleccionSerializer
+
+
+class CandidaturaViewSet(viewsets.ModelViewSet):
+    queryset = Candidatura.objects.all()
+    serializer_class = CandidaturaSerializer
+
+
+class FichaEleccionViewSet(viewsets.ModelViewSet):
+    queryset = FichaEleccion.objects.all()
+    serializer_class = FichaEleccionSerializer

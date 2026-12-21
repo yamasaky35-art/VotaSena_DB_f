@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-k&zg1a7eq_(h6pyj7&$_8@1pp6pq8d94%otiy!f0)+xiwh2a*3
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -37,16 +37,17 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'corsheaders',
 ]
 
 INSTALLED_APPS += [
     'rest_framework',
-    'corsheaders',
     'apps.ubicacion',
     'apps.institucional',
     'apps.academico',
     'apps.elecciones',
     'apps.usuarios',
+    'apps.procesamiento_datos'
 ]
 
 REST_FRAMEWORK = {
@@ -58,6 +59,7 @@ REST_FRAMEWORK = {
 }
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -101,7 +103,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'votasena_modular_db',  
         'USER': 'postgres',             
-        'PASSWORD': '142878',      
+        'PASSWORD': '123',      
         'HOST': 'localhost',
         'PORT': '5432',
     }
@@ -153,3 +155,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# CORS settings
+CORS_ALLOW_ALL_ORIGINS = True

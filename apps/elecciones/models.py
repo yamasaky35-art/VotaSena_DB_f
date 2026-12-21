@@ -1,6 +1,7 @@
 from django.db import models
 
-class TipoEleccion(models.model):
+
+class TipoEleccion(models.Model):
     id_tipo_eleccion = models.BigAutoField(primary_key=True)
     representante = models.CharField(max_length=50)
     vocero = models.CharField(max_length=50) 
@@ -14,27 +15,26 @@ class Eleccion(models.Model):
     fecha_fin_eleccion = models.DateField()
     estado = models.BooleanField(default=True)
     descripcion = models.TextField()
-    id_tipo_eleccion = models.ForeignKey(TipoEleccion, on_delete=models.CASCADE, db_column='id_tipo_eleccion')
-    id_rol = models.ForeignKey('academico.Rol', on_delete=models.CASCADE, db_column='id_rol')
+    id_tipo_eleccion = models.ForeignKey(TipoEleccion, on_delete=models.PROTECT, db_column='id_tipo_eleccion')
+    id_rol = models.ForeignKey('usuarios.Rol', on_delete=models.CASCADE, db_column='id_rol')
 
     def __str__(self):
-        return f'El tipo de eleccion es {self.tipo_eleccion} teniendo inicio el día {self.fecha_inicio_eleccion}'
+        return f'El tipo de eleccion es {self.id_tipo_eleccion} teniendo inicio el día {self.fecha_inicio_eleccion}'
 
 class Acta(models.Model):
     id_acta = models.BigAutoField(primary_key=True)
     descripcion_acta = models.TextField()
-    url_documento = models.CharField(max_length=250)
+    url_documento = models.CharField(max_length=250, default='')
     id_eleccion = models.ForeignKey(Eleccion, on_delete=models.CASCADE, db_column='id_eleccion')
 
     def __str__(self):
         return f'El id del acta es {self.id_acta} la descripcion es {self.descripcion_acta}'
 
 class Candidatura(models.Model):
-    id_candudatura = models.BigAutoField(primary_key=True)
+    id_candidatura = models.BigAutoField(primary_key=True)
     propuesta_candidato = models.TextField()
-    nivel_jerarquico = models.SmallAutoField()
     num_documento = models.ForeignKey('usuarios.Aprendiz', on_delete=models.CASCADE, db_column='num_documento')
-    num_persona_registra = models.ForeignKey('usuarios.Persona', on_delete=models.CASCADE, db_column='num_documento')
+    num_persona_registra = models.ForeignKey('usuarios.Persona', on_delete=models.CASCADE, db_column='num_persona_registra')
     id_eleccion = models.ForeignKey(Eleccion, on_delete=models.CASCADE, db_column='id_eleccion')
 
     def __str__(self):

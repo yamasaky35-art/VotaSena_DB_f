@@ -24,4 +24,5 @@ urlpatterns = [
     path('api/institucional/', include('apps.institucional.urls')),
     path('api/ubicacion/', include('apps.ubicacion.urls')),
     path('api/usuarios/', include('apps.usuarios.urls')),
+    path('api/procesamiento-datos/', include('apps.procesamiento_datos.urls')),
 ]

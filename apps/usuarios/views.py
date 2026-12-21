@@ -1,8 +1,27 @@
-from django.shortcuts import render
 from rest_framework import viewsets
 
-from .models import Aprendiz, CandidatoPostulado, Persona
-from .serializers import AprendizSerializer, CandidatoPostuladoSerializer, PersonaSerializer
+from .models import (
+    Aprendiz,
+    Instructor,
+    InstructorPermiso,
+    Persona,
+    Permiso,
+    Reporte,
+    Rol,
+    RolPermiso,
+    SedePersona,
+)
+from .serializers import (
+    AprendizSerializer,
+    InstructorPermisoSerializer,
+    InstructorSerializer,
+    PersonaSerializer,
+    PermisoSerializer,
+    ReporteSerializer,
+    RolPermisoSerializer,
+    RolSerializer,
+    SedePersonaSerializer,
+)
 
 
 class PersonaViewSet(viewsets.ModelViewSet):
@@ -15,6 +34,36 @@ class AprendizViewSet(viewsets.ModelViewSet):
     serializer_class = AprendizSerializer
 
 
-class CandidatoPostuladoViewSet(viewsets.ModelViewSet):
-    queryset = CandidatoPostulado.objects.all()
-    serializer_class = CandidatoPostuladoSerializer
+class RolViewSet(viewsets.ModelViewSet):
+    queryset = Rol.objects.all()
+    serializer_class = RolSerializer
+
+
+class PermisoViewSet(viewsets.ModelViewSet):
+    queryset = Permiso.objects.all()
+    serializer_class = PermisoSerializer
+
+
+class RolPermisoViewSet(viewsets.ModelViewSet):
+    queryset = RolPermiso.objects.all()
+    serializer_class = RolPermisoSerializer
+
+
+class SedePersonaViewSet(viewsets.ModelViewSet):
+    queryset = SedePersona.objects.all()
+    serializer_class = SedePersonaSerializer
+
+
+class InstructorViewSet(viewsets.ModelViewSet):
+    queryset = Instructor.objects.all()
+    serializer_class = InstructorSerializer
+
+
+class InstructorPermisoViewSet(viewsets.ModelViewSet):
+    queryset = InstructorPermiso.objects.all()
+    serializer_class = InstructorPermisoSerializer
+
+
+class ReporteViewSet(viewsets.ModelViewSet):
+    queryset = Reporte.objects.all()
+    serializer_class = ReporteSerializer
