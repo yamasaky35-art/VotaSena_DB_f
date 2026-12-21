@@ -31,7 +31,7 @@ class Ficha(models.Model):
     numero_ficha = models.CharField(max_length=10, primary_key=True)
     fecha_inicio = models.DateField()
     fecha_fin = models.DateField()
-    estado = models.BooleanField()
+    estado = models.BooleanField(default=True)
     id_jornada = models.ForeignKey(Jornada, on_delete=models.CASCADE, db_column='id_jornada')
     codigo_programa = models.ForeignKey(ProgramaFormacion, on_delete=models.CASCADE, db_column='codigo_programa')
 

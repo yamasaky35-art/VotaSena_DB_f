@@ -1,13 +1,11 @@
-from django.shortcuts import render
 from rest_framework import viewsets
 
-from .models import Ficha, Jornada, ProgramaFormacion, ProgramaSede, Rol
+from .models import Ficha, Jornada, ProgramaFormacion, ProgramaSede
 from .serializers import (
     FichaSerializer,
     JornadaSerializer,
     ProgramaFormacionSerializer,
     ProgramaSedeSerializer,
-    RolSerializer,
 )
 
 
@@ -24,11 +22,6 @@ class ProgramaSedeViewSet(viewsets.ModelViewSet):
 class JornadaViewSet(viewsets.ModelViewSet):
     queryset = Jornada.objects.all()
     serializer_class = JornadaSerializer
-
-
-class RolViewSet(viewsets.ModelViewSet):
-    queryset = Rol.objects.all()
-    serializer_class = RolSerializer
 
 
 class FichaViewSet(viewsets.ModelViewSet):

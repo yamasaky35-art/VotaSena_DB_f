@@ -16,10 +16,10 @@ class Importacion(models.Model):
         LISTO_PARA_CONFIRMAR = (
             "LISTO_PARA_CONFIRMAR",
             "Listo para confirmar"
-    )
-    RECHAZADO = "RECHAZADO", "Rechazado"
-    ERROR = "ERROR", "Error"
-    CONFIRMADO = "CONFIRMADO", "Confirmado"
+        )
+        RECHAZADO = "RECHAZADO", "Rechazado"
+        ERROR = "ERROR", "Error"
+        CONFIRMADO = "CONFIRMADO", "Confirmado"
     
     # NÚMERO DE DOCUMENTO DE LA PERSONA RESPONSABLE DE LA IMPORTACIÓN 
     #Y ES LA PK DEL MODELO PERSONA
@@ -33,7 +33,7 @@ class Importacion(models.Model):
     # FICHA SELECCIONADA O CREADA PARA LA IMPORTACIÓN
     #Y ES LA PK DEL MODELO FICHA
     numero_ficha = models.ForeignKey(
-        "fichas.Ficha",
+        "academico.Ficha",
         to_field="numero_ficha",
         on_delete=models.PROTECT,
         related_name="importaciones"

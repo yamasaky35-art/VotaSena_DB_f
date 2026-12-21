@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import BienestarAprendiz, CentroFormacion, Sede
+from .models import CentroFormacion, Lista, Sede
 
 
 class CentroFormacionSerializer(serializers.ModelSerializer):
@@ -9,13 +9,13 @@ class CentroFormacionSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
-class BienestarAprendizSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = BienestarAprendiz
-        fields = '__all__'
-
-
 class SedeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Sede
+        fields = '__all__'
+
+
+class ListaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Lista
         fields = '__all__'

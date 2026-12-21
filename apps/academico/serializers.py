@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Ficha, Jornada, ProgramaFormacion, ProgramaSede, Rol
+from .models import Ficha, Jornada, ProgramaFormacion, ProgramaSede
 
 
 class ProgramaFormacionSerializer(serializers.ModelSerializer):
@@ -18,12 +18,6 @@ class ProgramaSedeSerializer(serializers.ModelSerializer):
 class JornadaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Jornada
-        fields = '__all__'
-
-
-class RolSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Rol
         fields = '__all__'
 
 
