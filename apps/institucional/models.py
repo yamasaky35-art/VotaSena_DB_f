@@ -2,8 +2,6 @@ import uuid
 
 from django.db import models
 
-
-
 class CentroFormacion(models.Model):
     nit = models.CharField(max_length=20, primary_key=True)
     nombre = models.CharField(max_length=150, unique=True)
@@ -12,8 +10,6 @@ class CentroFormacion(models.Model):
 
     def __str__(self):
         return f'Nombre del centro de formacion {self.nombre}'
-
-
 
 class Sede(models.Model):
     codigo_sede = models.CharField(max_length=20, primary_key=True)
